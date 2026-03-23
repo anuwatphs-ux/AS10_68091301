@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* ช่วยให้การคำนวณขนาด width แม่นยำขึ้น */
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  color: #333;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  font-family: 'Roboto Condensed', sans-serif;
+  background-color: #fff;
+}
+
+/* Header & Navigation */
+#headerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+nav ul li a {
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #a17c5e;
+}
+
+.button {
+  background-color: #dcb12f;
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Carousel Section (Lab 10) */
+.carousel-item {
+  height: 500px; /* กำหนดความสูงตามสไลด์หน้า 11 */
+}
+
+.carousel-item img {
+  height: 100%;
+  object-fit: cover; /* ให้รูปเต็มพื้นที่โดยไม่เบี้ยว */
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5); /* พื้นหลังข้อความสีดำจางๆ เหมือนรูปตัวอย่าง */
+  border-radius: 10px;
+  padding: 20px;
+  bottom: 20%;
+}
+
+/* Main Content Layout */
+#contents {
+  width: 1200px;
+  margin: 50px auto;
+  display: flex;
+  gap: 40px;
+}
+
+#menu {
+  width: 70%;
+}
+
+#menu h2, #info h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #5a412d;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+#menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+#menu li {
+  width: calc(33.33% - 14px);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+#menu li:hover {
+  transform: translateY(-5px);
+}
+
+#menu .new::before {
+  content: "NEW";
+  background: #B01717;
+  color: white;
+  padding: 5px 10px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+#menu figcaption {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Information Aside */
+#info {
+  width: 30%;
+  background-color: #f8f3f0;
+  padding: 25px;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+#info li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #d0baa8;
+}
+
+#info span {
+  color: #5a412d;
+  font-weight: bold;
+  display: block;
+}
+
+/* Footer */
+footer {
+  background-color: #5a412d;
+  color: white;
+  padding: 40px 0;
+  margin-top: 50px;
+}
+
+#footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+#footerInner ul {
+  display: flex;
+  gap: 20px;
+}
+
+#footerInner a {
+  color: white;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+  #contents, #headerInner, #footerInner { width: 95%; }
+}
+
+@media screen and (max-width: 768px) {
+  #contents { flex-direction: column; }
+  #menu, #info { width: 100%; }
+  #menu li { width: calc(50% - 10px); }
+}
